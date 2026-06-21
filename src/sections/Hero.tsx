@@ -53,12 +53,12 @@ export function Hero() {
     window.addEventListener('touchmove', onTouch, { passive: true });
 
     const tick = () => {
-      smooth.current.x += (mouse.current.x - smooth.current.x) * 0.1;
-      smooth.current.y += (mouse.current.y - smooth.current.y) * 0.1;
+      smooth.current.x += (mouse.current.x - smooth.current.x) * 0.25;
+      smooth.current.y += (mouse.current.y - smooth.current.y) * 0.25;
 
       const dx = smooth.current.x - cursorPosRef.current.x;
       const dy = smooth.current.y - cursorPosRef.current.y;
-      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+      if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
         cursorPosRef.current = { x: smooth.current.x, y: smooth.current.y };
         setCursorPos({ x: smooth.current.x, y: smooth.current.y });
       }
