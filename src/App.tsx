@@ -5,6 +5,9 @@ import { useTheme } from 'next-themes'
 import { RootLayout } from './components/layout/RootLayout'
 import { RootRedirect } from './components/common/RootRedirect'
 
+// Landing Page
+import { LandingPage } from './pages/LandingPage'
+
 // Auth & Public Pages
 import { LoginPage } from './pages/auth/LoginPage'
 import { RegisterPage } from './pages/auth/RegisterPage'
@@ -48,6 +51,10 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
+        element: <LandingPage />,
+      },
+      {
+        path: 'app',
         element: <RootRedirect />,
       },
       {
